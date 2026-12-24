@@ -1,0 +1,51 @@
+{
+  "name": "mohammad-mirzaie-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal portfolio of Mohammad Mirzaie — Software Developer. Built with Next.js App Router using a server-first architecture, TypeScript, and Tailwind CSS.",
+  "author": {
+    "name": "Mohammad Mirzaie",
+    "url": "https://github.com/mohammad-mirzaie-gh"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "write": "next dev -H 127.0.0.1 -p 3005",
+    "post": "node scripts/new-post.mjs",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@regal-text-editor/browser": "^0.3.0",
+    "@regal-text-editor/core": "^0.3.0",
+    "@regal-text-editor/plugin-basic-blocks": "^0.3.0",
+    "@regal-text-editor/plugin-basic-marks": "^0.3.0",
+    "@regal-text-editor/plugin-code-block": "^0.3.0",
+    "@regal-text-editor/plugin-history": "^0.3.0",
+    "@regal-text-editor/plugin-image": "^0.3.0",
+    "@regal-text-editor/plugin-link": "^0.3.0",
+    "@regal-text-editor/plugin-lists": "^0.3.0",
+    "@regal-text-editor/plugin-table": "^0.3.0",
+    "@regal-text-editor/react": "^0.3.0",
+    "@regal-text-editor/ui": "^0.3.0",
+    "clsx": "^2.1.1",
+    "gsap": "^3.13.0",
+    "lucide-react": "^0.554.0",
+    "next": "16.0.10",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-icons": "^5.5.0",
+    "tailwind-merge": "^3.4.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.0.3",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}
