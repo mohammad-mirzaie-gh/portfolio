@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { detect } from "@/lib/threats";
+import { local } from "@/i18n";
+import { useLang } from "@/i18n/client";
 import { CHANNELS, EXPERIENCE, PROFILE, PROJECTS, SECURITY, TOOLKIT } from "@/data/profile";
 
 type Line = { text: string; href?: string };
@@ -22,6 +24,7 @@ const run = (cmd: string): Entry => ({
 });
 
 export default function Terminal() {
+  const lang = useLang();
   const [log, setLog] = useState<Entry[]>(() => [run("whoami")]);
   const [value, setValue] = useState("");
   const body = useRef<HTMLDivElement>(null);
@@ -31,13 +34,13 @@ export default function Terminal() {
     const c = cmd.trim().toLowerCase();
     if (!c) return;
     const threat = detect(c);
-    if (threat) { window.location.assign(`/caught/${threat}`); return; }
+    if (threat) { window.location.assign(local(lang, `/caught/${threat}`)); return; }
     setLog((old) => (c === "clear" ? [] : [...old, run(c)]));
     setValue("");
   };
 
   return (
-    <div className="term">
+    <div className="term" dir="ltr" lang="en">
       <div className="chrome"><i /><i /><i /><span>mohammad@portfolio: ~</span></div>
       <div className="out" ref={body} aria-live="polite">
         {log.map((entry, i) => (

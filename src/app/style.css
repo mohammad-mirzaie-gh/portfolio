@@ -437,7 +437,7 @@ body:not(:has(.hero)) .nav { animation-delay: 0s; }
 .f-social i { position: absolute; top: 16px; right: 18px; font-style: normal; color: #2dd4c7; }
 .f-pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin-top: 44px; font-size: 14px; }
 .f-pages a:hover { color: #2dd4c7; }
-.giant { margin: 34px 0 0; text-align: center; font-size: clamp(3.4rem, 17.5vw, 15rem); font-weight: 900; line-height: .95; letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1px #2dd4c755; background: linear-gradient(#2dd4c738, transparent 90%); -webkit-background-clip: text; background-clip: text; }
+.giant { margin: 34px 0 0; text-align: center; font-size: clamp(3.4rem, 17.5vw, 15rem); font-weight: 900; line-height: .95; letter-spacing: -.02em; font-family: var(--latin), sans-serif; font-stretch: 112%; color: transparent; background: linear-gradient(180deg, #2dd4c7aa, #2dd4c700 95%); -webkit-background-clip: text; background-clip: text; }
 .foot-bottom { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0; border-top: 1px solid #ffffff14; font-size: 13px; }
 @keyframes beat { 50% { opacity: .35; } }
 @media (max-width: 900px) {
@@ -470,3 +470,65 @@ body:not(:has(.hero)) .nav { animation-delay: 0s; }
 .writer .body { min-height: 360px; padding: 16px; line-height: 2; }
 .writer footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 18px; } .writer footer button { cursor: pointer; font: 600 14px var(--fa), var(--sans); } .writer footer .btn:not(.solid) { background: none; }
 @media (max-width: 640px) { .writer .fields { grid-template-columns: 1fr; } }
+
+/* ---------- language switcher ---------- */
+.nav .lang { border: 1px solid #ffffff2b; border-radius: 99px; padding: 4px 11px; font-size: 13px; font-weight: 700; color: #e8edf4; }
+.nav .lang:hover { border-color: #2dd4c7; color: #2dd4c7; }
+
+/* ---------- Persian: font, spacing and mirrored scenes ---------- */
+html[lang=fa] { --sans: var(--fa), system-ui, sans-serif; }
+html[lang=fa] :is(.eyebrow, .cat, .when, .hint, .f-now, .facts dt, .toolkit dt, .cert dt, .cert small, .tile small, .post small, .article small) { font-family: var(--fa), sans-serif; }
+html[lang=fa] body * { letter-spacing: 0 !important; }
+html[lang=fa] .intro h1 { font-size: clamp(2rem, min(4vw, 8svh), 3.6rem); line-height: 1.5; }
+html[lang=fa] .intro h1 small { font-family: var(--fa), sans-serif; }
+html[lang=fa] .journey h2 { font-size: clamp(2.6rem, 8vw, 6rem); }
+html[lang=fa] .statement { line-height: 1.8; font-size: clamp(1.45rem, 3vw, 2.4rem); }
+html[lang=fa] body { line-height: 1.9; }
+[dir=rtl] .marquee, [dir=rtl] .bar { direction: ltr; }
+[dir=rtl] .journey svg { transform: scaleX(-1); }
+[dir=rtl] .stop text { transform: scaleX(-1); transform-box: fill-box; transform-origin: center; }
+[dir=rtl] .rev::before { transform-origin: right; }
+[dir=rtl] .index button { text-align: right; }
+[dir=rtl] .menu div { right: auto; left: 0; }
+[dir=rtl] .f-social i { right: auto; left: 18px; }
+[dir=rtl] :is(.info .tags, .f-social small, .layers small) { text-align: right; }
+[dir=rtl] .show-label { left: auto; right: max(20px, calc((100% - 1240px) / 2)); }
+@media (min-width: 901px) {
+  [dir=rtl] .intro { left: auto; right: max(20px, calc((100% - 1200px) / 2)); translate: calc(var(--open) * 120px) -50%; }
+  [dir=rtl] .towerbox { left: calc(27% + var(--open) * 41%); }
+  [dir=rtl] .layers { left: auto; right: 56%; }
+  [dir=rtl] .floor { transform: scaleX(-1); }
+  [dir=rtl] .window { right: auto; left: max(20px, calc((100% - 1240px) / 2)); }
+  [dir=rtl] .info { left: auto; right: max(20px, calc((100% - 1240px) / 2)); }
+  [dir=rtl] .cert .verify { border-left: 0; border-right: 1px dashed #ffffff2b; }
+}
+@media (max-width: 900px) {
+  [dir=rtl] .show-label { right: 20px; }
+  html[lang=fa] .intro h1 { font-size: clamp(1.6rem, 7.4vw, 2.4rem); }
+  html[lang=fa] .lead { line-height: 1.8; }
+}
+@media (max-width: 420px) { .nav .nav-end { gap: 8px; } .nav .brand { font-size: 13px; } .nav .cta { padding-inline: 12px; font-size: 13px; } }
+html[lang=fa] :is(.copy, .stop text, .links a) { font-family: var(--fa), sans-serif; }
+@media (max-width: 900px) { html[lang=fa] .show .info { height: 272px; } html[lang=fa] .show .info .desc { font-size: 13px; line-height: 1.75; } }
+
+/* ---------- the project caption lives between the menu and the list of projects, whatever the window size ---------- */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .show .info { top: 120px; bottom: 92px; translate: none; width: min(400px, 33vw); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+  .show .info > * { flex: none; }
+  .show .info h3 { font-size: clamp(1.5rem, min(3.6vw, 6svh), 3.4rem); margin: 6px 0 min(16px, 1.6svh); }
+  .show .info .desc { font-size: clamp(12.5px, min(1.25vw, 2.1svh), 16px); line-height: 1.7; margin-bottom: min(16px, 1.6svh); }
+  .show .info .tags { margin-bottom: min(20px, 2svh); }
+  .show .info .visit { margin: 0; }
+  .show .info .btn { padding-block: min(12px, 1.3svh); }
+}
+/* on phones the description is cut after whole lines, never through one */
+@media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .show .info > * { flex: none; }
+  html[lang=fa] .show .info { height: 264px; }
+  html[lang=fa] .show .info .desc { -webkit-line-clamp: 4; font-size: 12.5px; margin-bottom: 6px; }
+  html[lang=fa] .show .info .tags { margin-bottom: 8px; }
+}
+html[lang=fa] .statement span { display: block; }
+html[lang=fa] .statement span + span { margin-top: .8em; }
+html[lang=fa] .statement { font-size: clamp(1.2rem, 2.2vw, 1.75rem); line-height: 2; }
+html[lang=fa] :is(.index button span, .layers span, .services li > span) { font-family: var(--fa), sans-serif; font-weight: 700; font-size: 15px; }

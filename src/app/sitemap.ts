@@ -5,8 +5,8 @@ import { getPosts } from "@/lib/blog";
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getPosts().filter((p) => !p.noindex);
   return [
-    { url: SITE_URL, lastModified: new Date(), changeFrequency: "monthly", priority: 1, images: [`${SITE_URL}/og.png`] },
-    ...(posts.length ? [{ url: `${SITE_URL}/blog`, priority: 0.7 }] : []),
-    ...posts.map((p) => ({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: p.updated || undefined, priority: 0.6 })),
+    ...["", "/fa"].map((p) => ({ url: `${SITE_URL}${p}`, lastModified: new Date(), changeFrequency: "monthly" as const, priority: 1, images: [`${SITE_URL}/og.png`] })),
+    ...(posts.length ? ["", "/fa"].map((p) => ({ url: `${SITE_URL}${p}/blog`, priority: 0.7 })) : []),
+    ...posts.map((p) => ({ url: `${SITE_URL}${p.lang === "fa" ? "/fa" : ""}/blog/${p.slug}`, lastModified: p.updated || undefined, priority: 0.6 })),
   ];
 }

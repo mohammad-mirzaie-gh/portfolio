@@ -8,7 +8,7 @@ const xml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 export function GET() {
   const items = getPosts().filter((p) => !p.noindex).map((p) => {
-    const url = `${SITE_URL}/blog/${encodeURIComponent(p.slug)}`;
+    const url = `${SITE_URL}${p.lang === "fa" ? "/fa" : ""}/blog/${encodeURIComponent(p.slug)}`;
     const date = p.date ? `<pubDate>${new Date(p.date).toUTCString()}</pubDate>` : "";
     return `<item><title>${xml(p.title)}</title><link>${url}</link><guid>${url}</guid>${date}<description>${xml(p.summary)}</description></item>`;
   });
