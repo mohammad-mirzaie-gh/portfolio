@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { PROJECTS } from "@/data/profile";
+import { ordinal } from "@/i18n";
+import { useLang, useT } from "@/i18n/client";
 import { SHOTS, TALL } from "./shots";
 import { clamp, pinnedProgress, useScrollScene } from "./scrollScene";
 
@@ -11,6 +13,7 @@ const N = PROJECTS.length;
 // one screen per project; the next one slices in on the 30° line of the logo
 export default function Showcase() {
   const ref = useRef<HTMLElement>(null);
+  const lang = useLang(), t = useT();
   useScrollScene(ref, {
     measure: pinnedProgress,
     reduced: 0,
@@ -34,9 +37,9 @@ export default function Showcase() {
   };
 
   return (
-    <section ref={ref} className="show" id="work" aria-label="Selected work">
+    <section ref={ref} className="show" id="work" aria-label={t("Selected work")}>
       <div className="stage">
-        <p className="eyebrow show-label">Selected work</p>
+        <p className="eyebrow show-label">{t("Selected work")}</p>
         <ul>
           {PROJECTS.map((p, i) => (
             <li key={p.slug} className="item" data-i={i} data-on={i === 0 ? "" : undefined}>
@@ -48,12 +51,12 @@ export default function Showcase() {
                 </span>
               </a>
               <div className="info">
-                <p className="cat">{p.category}</p>
-                <h3>{p.title}</h3>
-                <p className="desc">{p.description}</p>
-                <p className="tags">{p.tags.join("  /  ")}</p>
+                <p className="cat">{t(p.category)}</p>
+                <h3>{t(p.title)}</h3>
+                <p className="desc">{t(p.description)}</p>
+                <p className="tags" dir="ltr">{p.tags.join("  /  ")}</p>
                 <p className="visit">
-                  <a className="btn" href={p.href} target="_blank" rel="noopener noreferrer">{p.mirror ? `${new URL(p.href).host} ↗` : "Open live site ↗"}</a>
+                  <a className="btn" href={p.href} target="_blank" rel="noopener noreferrer">{p.mirror ? `${new URL(p.href).host} ↗` : t("Open live site ↗")}</a>
                   {p.mirror && <a className="btn" href={p.mirror} target="_blank" rel="noopener noreferrer">{new URL(p.mirror).host} ↗</a>}
                 </p>
               </div>
@@ -63,7 +66,7 @@ export default function Showcase() {
         <div className="index">
           {PROJECTS.map((p, i) => (
             <button key={p.slug} data-i={i} data-on={i === 0 ? "" : undefined} onClick={() => go(i)}>
-              <span>0{i + 1}</span>{p.title}
+              <span>{ordinal(lang, i + 1)}</span>{t(p.title)}
             </button>
           ))}
         </div>

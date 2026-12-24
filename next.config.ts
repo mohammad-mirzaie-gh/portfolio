@@ -11,6 +11,8 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // the two languages have separate root layouts, so unknown addresses need their own page
+  experimental: { globalNotFound: true },
   async headers() {
     // the development server needs eval, so the headers are for the built site
     return process.env.NODE_ENV === "production" ? [{ source: "/:path*", headers: SECURITY_HEADERS }] : [];

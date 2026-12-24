@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/i18n/client";
 import { useEffect, useRef, useState } from "react";
 
 // seconds: the light wanders in, settles in the middle, then its own glow dissolves the dark
@@ -25,6 +26,7 @@ function along(u: number) {
 }
 
 export default function Intro() {
+  const t = useT();
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const skip = useRef(() => {});
@@ -148,7 +150,7 @@ export default function Intro() {
   return (
     <div ref={box} className="intro-veil">
       <canvas ref={canvas} aria-hidden="true" />
-      <button onClick={() => skip.current()}>Skip intro</button>
+      <button onClick={() => skip.current()}>{t("Skip intro")}</button>
     </div>
   );
 }

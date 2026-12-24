@@ -21,9 +21,9 @@ const faces = [
   <g key="4">{[-75, -45, -15, 15, 45, 75].flatMap((x) => [-75, -45, -15, 15, 45, 75].map((y) => <circle key={`${x}${y}`} cx={x} cy={y} r="5" />))}</g>,
 ];
 
-export default function Tower() {
+export default function Tower({ label = "A system drawn as five stacked layers" }: { label?: string }) {
   return (
-    <svg className="tower" viewBox="-240 -350 480 720" role="img" aria-label="A system drawn as five stacked layers">
+    <svg className="tower" viewBox="-240 -350 480 720" role="img" aria-label={label}>
       <path className="beam" d="M0 -300V320" />
       {[4, 3, 2, 1, 0].map((k) => (
         <g key={k} className={`plate pl${k}`} style={{ "--k": k } as CSSProperties}>

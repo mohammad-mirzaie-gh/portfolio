@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef } from "react";
+import { ordinal } from "@/i18n";
+import { useLang, useT } from "@/i18n/client";
 import { clamp, pinnedProgress, useScrollScene } from "./scrollScene";
 
 const STAGES = [
@@ -15,6 +17,7 @@ const STOPS = [0.04, 0.34, 0.66, 0.96];
 
 export default function Journey() {
   const ref = useRef<HTMLElement>(null);
+  const lang = useLang(), t = useT();
   useScrollScene(ref, {
     measure: pinnedProgress,
     reduced: 1,
@@ -42,12 +45,12 @@ export default function Journey() {
   return (
     <section ref={ref} className="journey" id="flow">
       <div className="stage">
-        <p className="eyebrow">How I build</p>
+        <p className="eyebrow">{t("How I build")}</p>
         <ol>
           {STAGES.map((stage, i) => (
             <li key={stage.word} data-on={i === 0 ? "" : undefined}>
-              <h2>{stage.word}<em>.</em></h2>
-              <p>{stage.text}</p>
+              <h2>{t(stage.word)}<em>.</em></h2>
+              <p>{t(stage.text)}</p>
             </li>
           ))}
         </ol>
@@ -58,7 +61,7 @@ export default function Journey() {
           <path className="road" d={ROAD} pathLength={1} />
           <path className="walked" d={ROAD} pathLength={1} />
           {STAGES.map((stage, i) => (
-            <g key={stage.word} className="stop"><circle r="5" /><text y="34">0{i + 1} {stage.word}</text></g>
+            <g key={stage.word} className="stop"><circle r="5" /><text y="34">{ordinal(lang, i + 1)} {t(stage.word)}</text></g>
           ))}
           <g className="orb"><circle r="90" fill="url(#orb)" /><circle r="6" fill="#e2ffee" /></g>
         </svg>

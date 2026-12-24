@@ -13,7 +13,7 @@ export const PROFILE = {
   role: "Backend & Full-Stack Engineer",
   location: "Tehran, Iran",
   timezone: "Asia/Tehran",
-  yearsOfExperience: "4+",
+  yearsOfExperience: "5+",
   email: "mohammad.mirzaie.ghei@gmail.com",
   availability: "Open to backend & full-stack roles — remote or on-site",
 } as const;
@@ -133,7 +133,7 @@ export type Role = {
 
 export const EXPERIENCE: Role[] = [
   {
-    title: "Senior Software Engineer",
+    title: "Senior Full-Stack Engineer",
     company: "Yara",
     companyNote: "Yara Intelligent Cybersecurity Solutions",
     location: "Tehran, Iran · On-site",
@@ -141,9 +141,9 @@ export const EXPERIENCE: Role[] = [
     end: "Present",
     duration: "5 mos",
     summary:
-      "Back-end development at Yara, a cybersecurity company that builds its own software, including the Lamassu platform, alongside security engineering services and network hardware. I also built the company website.",
-    highlights: ["Back-end web development.", "Application development."],
-    stack: ["Back-end development", "Application development"],
+      "Full-stack development at Yara, a cybersecurity company that builds its own software, including the Lamassu platform, alongside security engineering services and network hardware. I work across the front end, the back end and DevOps, and I also built the company website.",
+    highlights: ["Front-end development.", "Back-end web development.", "DevOps."],
+    stack: ["Front-end development", "Back-end development", "DevOps"],
     links: [
       { label: "yarasec.com", href: "https://yarasec.com" },
       { label: "yarasec.ir", href: "https://yarasec.ir" },

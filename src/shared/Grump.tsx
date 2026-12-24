@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { translator } from "@/i18n";
+import { useLang, useT } from "@/i18n/client";
 
 const LINES = [
   "I see you.",
@@ -38,12 +40,13 @@ function Eye({ side }: { side: "l" | "r" }) {
 export default function Grump() {
   const eyes = useRef<HTMLDivElement>(null);
   const [text, setText] = useState("");
+  const lang = useLang(), t = useT();
 
   useEffect(() => {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let line = 0, n = 0, erasing = false, timer = 0;
     const type = () => {
-      const full = LINES[line];
+      const full = translator(lang)(LINES[line]);
       let wait = erasing ? 30 : 75;
       n = still ? (erasing ? 0 : full.length) : n + (erasing ? -1 : 1);
       setText(full.slice(0, n));
@@ -70,12 +73,12 @@ export default function Grump() {
       window.removeEventListener("pointermove", look);
       window.removeEventListener("pointerdown", look);
     };
-  }, []);
+  }, [lang]);
 
   return (
     <>
       <div ref={eyes} className="eyes" aria-hidden="true"><Eye side="l" /><Eye side="r" /></div>
-      <h1 aria-label="I see you"><span aria-hidden="true">{text}</span></h1>
+      <h1 aria-label={t("I see you.")}><span aria-hidden="true">{text}</span></h1>
     </>
   );
 }
