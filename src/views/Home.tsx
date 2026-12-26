@@ -1,7 +1,8 @@
 import { homeGraph, jsonLd } from "@/lib/seo";
 import Title from "@/i18n/Title";
 import { digits, local, ordinal, translator, type Lang } from "@/i18n";
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
+import About from "@/shared/About";
 import Copy from "@/shared/Copy";
 import Desk from "@/shared/Desk";
 import Hero from "@/shared/Hero";
@@ -12,15 +13,18 @@ import { getPosts } from "@/lib/blog";
 import PersianProfile from "@/shared/PersianProfile";
 import Scene from "@/shared/Scene";
 import Terminal from "@/shared/Terminal";
+import Toolkit from "@/shared/Toolkit";
 import Tower, { LAYERS } from "@/shared/Tower";
+import SkillIcon from "@/shared/SkillIcon";
 import Showcase from "@/shared/Showcase";
 import Journey from "@/shared/Journey";
-import { CERTIFICATES, CHANNELS, EXPERIENCE, FACTS, PROFILE, PROJECTS, REGAL, SECURITY, SMSIR, TOOLKIT } from "@/data/profile";
+import { CERTIFICATES, EXPERIENCE, PROFILE, REGAL, SECURITY, SMSIR, TOOLKIT } from "@/data/profile";
 
 export default function Home({ lang }: { lang: Lang }) {
   const t = translator(lang);
   const n = (value: string | number) => digits(lang, value);
-  const [first, second, third] = lang === "fa" ? ["من فقط کد", "نمی‌نویسم،", "راهکار می‌سازم."] : ["I engineer", "what happens", "after the click."];
+  // the slogan, one entry per line; the last line is coloured
+  const slogan = lang === "fa" ? ["فراتر از کد،", "با نگاهی مهندسی"] : ["Beyond coding.", "Driven by", "engineering."];
   const lead = t("Mohammad Mirzaie, backend & full-stack engineer in Tehran. {years}+ years building the layers underneath products.").replace("{years}", n(parseInt(PROFILE.yearsOfExperience)));
   const tools = TOOLKIT.flatMap((r) => r.items);
   return (
@@ -35,7 +39,7 @@ export default function Home({ lang }: { lang: Lang }) {
             <div className="floor" />
             <div className="intro">
               <p className="status"><i /> {t("Available for backend & full-stack roles")}</p>
-              <h1><small>{t("Mohammad Mirzaie · Software Engineer")}</small> <span>{first}</span> <span>{second}</span> <span><em>{third}</em></span></h1>
+              <h1><small>{t("Mohammad Mirzaie · Software Engineer")}</small> {slogan.map((line, i) => <Fragment key={line}>{i > 0 && " "}<span>{i === slogan.length - 1 ? <em>{line}</em> : line}</span></Fragment>)}</h1>
               <p className="lead">{lead}</p>
               <div className="actions"><a className="btn solid" href="#work">{t("See my work")}</a><a className="btn" href={`mailto:${PROFILE.email}`}>{t("Email me")}</a></div>
             </div>
@@ -53,28 +57,7 @@ export default function Home({ lang }: { lang: Lang }) {
           <div>{[0, 1].map((n) => <ul key={n}>{tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>)}</div>
         </div>
 
-        <section className="wrap about" id="about">
-          <p className="eyebrow">{t("About")}</p>
-          <p className="statement reveal">{lang === "fa"
-            ? t("I like the unglamorous parts of software: schemas that age well, auth that can't be talked around and APIs other developers enjoy building on.").split("\n\n").map((part) => <span key={part}>{part}</span>)
-            : <>I like the unglamorous parts of software: <em>schemas that age well</em>, <em>auth that can&apos;t be talked around</em> and <em>APIs other developers enjoy building on.</em></>}</p>
-          <div className="about-grid">
-            <div className="story reveal">
-              {t("My path started with freelance DevOps work — Linux servers, Docker, Nginx — and grew into building whole products: a multi-vendor marketplace, a geospatial mapping system and the backend of a US vehicle-services platform. I also spent six months teaching React.").split("\n\n").map((part) => <p key={part}>{part}</p>)}
-              {t("I'm studying Biomedical Engineering, which trained me to think in systems and failure modes. That instinct now points at security.").split("\n\n").map((part) => <p key={part}>{part}</p>)}
-              <div className="actions">
-                <a className="btn solid" href={CHANNELS.linkedin.href} target="_blank" rel="noopener noreferrer">{t("Connect on LinkedIn ↗")}</a>
-                <a className="btn" href={CHANNELS.github.href} target="_blank" rel="noopener noreferrer">{t("GitHub ↗")}</a>
-              </div>
-            </div>
-            <dl className="facts reveal">{FACTS.map((f) => <div key={f.label}><dt>{t(f.label)}</dt><dd>{t(f.value)}</dd></div>)}</dl>
-          </div>
-          <ul className="stats">
-            {[[PROFILE.yearsOfExperience, "years building"], [PROJECTS.length, "live products"], [REGAL.packages.length, "editor packages on npm"], [EXPERIENCE.length, "roles, from freelance to teams"]].map(([count, label]) => (
-              <li key={label} className="reveal"><b>{digits(lang, count)}</b><span>{t(String(label))}</span></li>
-            ))}
-          </ul>
-        </section>
+        <About lang={lang} />
 
         <Journey />
 
@@ -96,11 +79,12 @@ export default function Home({ lang }: { lang: Lang }) {
 
         <section className="wrap toolkit" id="toolkit">
           <header className="head"><p className="eyebrow">{t("Toolkit")}</p><h2><Title lang={lang} plain="What I" accent="work with." /></h2></header>
-          <dl>
-            {TOOLKIT.map((row) => (
-              <div key={row.label} className="reveal"><dt>{t(row.label)}</dt><dd>{row.items.map((item) => <span key={item}>{t(item)}</span>)}</dd></div>
-            ))}
-          </dl>
+          <Toolkit label={t("Toolkit")} start={TOOLKIT.findIndex((row) => row.label === "Backend")} groups={TOOLKIT.map((row) => ({
+            id: row.label,
+            label: t(row.label),
+            icon: <SkillIcon name={row.label} size={18} />,
+            panel: <ul>{row.items.map((item, k) => <li key={item} style={{ "--k": k } as CSSProperties}><SkillIcon name={item} size={26} /><bdi dir={/[\u0600-\u06ff]/.test(t(item)) ? "rtl" : "ltr"}>{t(item)}</bdi></li>)}</ul>,
+          }))} />
         </section>
 
         <section className="wrap log" id="experience">
